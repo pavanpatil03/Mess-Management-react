@@ -1,5 +1,4 @@
-import messLogo from "./assets/messLogo.png";
-// import "./h1.css";
+import messLogo from "../assets/messLogo.png";
 
 function H1component() {
   return (

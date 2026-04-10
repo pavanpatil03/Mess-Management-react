@@ -1,4 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { NavLink } from "react-router-dom";
 import {
   faInstagram,
   faFacebook,
@@ -7,17 +8,19 @@ import {
 
 function Footer() {
   return (
-    <div className="flex justify-between items-center h-[12vh] w-full bg-[#1E3A8A] px-8 mt-4">
+    <div className="flex justify-between items-center h-[12vh] w-full bg-[#1E3A8A] px-8">
       <div className="flex items-center gap-4 text-white">
-        <p className="text-lg font-bold cursor-pointer">Contact us</p>
-        <p className="text-lg font-bold cursor-pointer">About us</p>
+        &copy; All rights reserved 2026
       </div>
 
       <div className="flex items-center gap-4 text-white text-xl">
-        <FontAwesomeIcon
-          icon={faInstagram}
-          className="hover:text-pink-400 cursor-pointer"
-        />
+        <NavLink to="https://www.instagram.com/pavann_patill/">
+          <FontAwesomeIcon
+            icon={faInstagram}
+            className="hover:text-pink-400 cursor-pointer"
+          />
+        </NavLink>
+
         <FontAwesomeIcon
           icon={faFacebook}
           className="hover:text-blue-400 cursor-pointer"
