@@ -1,7 +1,7 @@
 import H1component from "../components/h1-component.jsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
-import { useNavigate, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { IoHomeOutline } from "react-icons/io5";
 import { MdOutlineContactSupport } from "react-icons/md";
 import { MdOutlineContactPhone } from "react-icons/md";
@@ -9,12 +9,10 @@ import { IoSettingsOutline } from "react-icons/io5";
 import { BiLogIn } from "react-icons/bi";
 
 function MessNav() {
-  const navigate = useNavigate();
-
   return (
-    <nav className="bg-[#3b6fd8] flex justify-between h-17 w-full gap-10 text-lg items-center text-white font-bold overflow-hidden ">
-      <div className="navbarLeft flex items-center p-4 gap-4">
-        <div className="imgContainer h-17">
+    <nav className="bg-[#3b6fd8] flex justify-between min-h-16 w-full gap-2 sm:gap-4 text-sm sm:text-lg items-center text-white font-bold px-2 sm:px-3">
+      <div className="navbarLeft flex items-center p-2 sm:p-3 gap-2 sm:gap-4">
+        <div className="imgContainer h-10 sm:h-16">
           <H1component />
         </div>
         <NavLink
@@ -56,16 +54,16 @@ function MessNav() {
         </NavLink>
 
         <NavLink to={"/login"}>
-          <p className="hover:scale-105  cursor-pointer">
+          <div className="hover:scale-105  cursor-pointer">
             <div className=" flex gap-2 items-center">
               Log in
               <BiLogIn />
             </div>
-          </p>
+          </div>
         </NavLink>
       </div>
 
-      <div className="block lg:hidden">
+      <div className="block lg:hidden pr-3 text-xl">
         <NavLink to="/menu">
           <FontAwesomeIcon icon={faBars} />
         </NavLink>

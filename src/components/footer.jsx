@@ -8,8 +8,8 @@ import {
 
 function Footer() {
   return (
-    <div className="flex justify-between items-center h-[12vh] w-full bg-[#1E3A8A] px-8">
-      <div className="flex items-center gap-4 text-white">
+    <div className="flex flex-col sm:flex-row justify-between items-center min-h-[12vh] w-full bg-[#1E3A8A] px-4 sm:px-8 py-3 gap-2">
+      <div className="flex items-center gap-4 text-white text-sm sm:text-base text-center sm:text-left">
         &copy; All rights reserved 2026
       </div>
 

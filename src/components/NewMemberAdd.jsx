@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import MessNav from "./messNav";
 import Footer from "./footer";
+import { DataMembers } from "../store/Members-store";
 
 function NewMemberAdd({ onSubmitClick }) {
+  const memberContext = useContext(DataMembers);
   const [inputName, setInputName] = useState("");
   const [inputContact, setInputContact] = useState("");
   const [inputDate, setInputDate] = useState("");
@@ -13,7 +15,8 @@ function NewMemberAdd({ onSubmitClick }) {
       return;
     }
 
-    onSubmitClick(inputName, inputContact, inputDate);
+    const submitHandler = onSubmitClick || memberContext.createMember;
+    submitHandler(inputName, inputContact, inputDate);
 
     setInputName("");
     setInputContact("");
@@ -23,9 +26,9 @@ function NewMemberAdd({ onSubmitClick }) {
   return (
     <>
       <MessNav />
-      <div className="w-screen h-[73vh] flex flex-col">
+      <div className="w-full min-h-[73vh] flex flex-col px-3 sm:px-4">
         <div className="flex-1 flex justify-center items-center">
-          <div className="flex flex-col gap-6 w-[90%] md:w-[40%] p-10 md:p-20 rounded-2xl bg-gray-200 shadow-lg">
+          <div className="flex flex-col gap-6 w-full sm:w-[90%] md:w-[60%] lg:w-[40%] p-6 sm:p-10 md:p-12 rounded-2xl bg-gray-200 shadow-lg">
             <input
               className="p-2 w-full rounded shadow"
               placeholder="Enter Name"

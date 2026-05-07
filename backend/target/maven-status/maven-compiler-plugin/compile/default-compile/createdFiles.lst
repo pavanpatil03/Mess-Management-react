@@ -1,0 +1,9 @@
+com\mess\manager\member\MemberController.class
+com\mess\manager\member\MemberRepository.class
+com\mess\manager\member\dto\MemberResponse.class
+com\mess\manager\member\dto\AttendanceRequest.class
+com\mess\manager\member\MemberService.class
+com\mess\manager\member\dto\CreateMemberRequest.class
+com\mess\manager\MessManagerApiApplication.class
+com\mess\manager\member\Member.class
+com\mess\manager\common\ApiExceptionHandler.class

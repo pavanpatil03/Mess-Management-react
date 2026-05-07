@@ -5,7 +5,6 @@ import About from "./components/About.jsx";
 import Settings from "./components/Settings.jsx";
 import Contact from "./components/Contact.jsx";
 import Members from "./components/members.jsx";
-import NewMemberAdd from "./components/NewMemberAdd.jsx";
 import MenuBar from "./components/MenuBar.jsx";
 import SignIn from "./components/SignIn.jsx";
 
@@ -18,7 +17,7 @@ function App() {
       <Route path="/settings" element={<Settings />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/member" element={<Members />} />
-      <Route path="/addmember" element={<NewMemberAdd />} />
+      <Route path="/addmember" element={<Home />} />
       <Route path="/menu" element={<MenuBar />} />
       <Route path="/signin" element={<SignIn />} />
      

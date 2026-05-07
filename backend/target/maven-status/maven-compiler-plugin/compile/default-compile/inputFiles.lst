@@ -1,0 +1,15 @@
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\common\ApiExceptionHandler.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\member\dto\AttendanceRequest.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\member\dto\CreateMemberRequest.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\member\dto\MemberResponse.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\member\Member.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\member\MemberController.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\member\MemberRepository.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\member\MemberService.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\MessManagerApiApplication.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\settings\dto\SettingsRequest.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\settings\dto\SettingsResponse.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\settings\MessSettings.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\settings\MessSettingsRepository.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\settings\SettingsController.java
+C:\react\my-react-app\backend\src\main\java\com\mess\manager\settings\SettingsService.java

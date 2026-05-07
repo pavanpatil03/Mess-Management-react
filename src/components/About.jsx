@@ -10,18 +10,18 @@ export default function About() {
   return (
     <>
       <MessNav />
-      <div className="h-full p-8">
-        <h1 className="text-yellow-500 font-extrabold text-4xl flex gap-2 items-center ">
+      <div className="h-full p-4 sm:p-8">
+        <h1 className="text-yellow-500 font-extrabold text-2xl sm:text-4xl flex gap-2 items-center ">
           {" "}
           About Us <BiLemon />
         </h1>
-        <div className="flex justify-end items-center bg-red-200 p-4 mt-3 rounded-2xl">
-          <div className="mt-6 w-[45vw]">
-            <h1 className=" text-2xl text-sky-500 font-bold flex gap-2 items-center">
+        <div className="flex flex-col-reverse lg:flex-row justify-end items-center bg-red-200 p-4 mt-3 rounded-2xl gap-4">
+          <div className="mt-2 lg:mt-6 w-full lg:w-[45vw]">
+            <h1 className=" text-xl sm:text-2xl text-sky-500 font-bold flex gap-2 items-center">
               {" "}
               Our Motive <BiAtom />
             </h1>
-            <p className="text-xl mt-4 ">
+            <p className="text-base sm:text-lg mt-4 ">
               We are here to help the all the Mess owner out there to manage
               there messy mess.You can track the members,their payments and
               expiry dates.Our Mess Management App simplifies hostel and canteen
@@ -33,22 +33,22 @@ export default function About() {
             </p>
           </div>
 
-          <div className=" flex justify-end h-[55vh] w-[50vw] rounded-lg overflow-hidden">
+          <div className="flex justify-end h-[30vh] sm:h-[45vh] lg:h-[55vh] w-full lg:w-[50vw] rounded-lg overflow-hidden">
             <img src={about} alt="brokenImage" />
           </div>
         </div>
 
-        <div className="flex justify-end w-full mt-8 bg-fuchsia-400 p-4 rounded-2xl">
-          <div className=" flex  h-[60vh] w-[50vw] rounded-lg overflow-hidden">
+        <div className="flex flex-col lg:flex-row justify-end w-full mt-8 bg-fuchsia-400 p-4 rounded-2xl gap-4">
+          <div className="flex h-[30vh] sm:h-[45vh] lg:h-[60vh] w-full lg:w-[50vw] rounded-lg overflow-hidden">
             <img src={promise} alt="brokenImage" />
           </div>
-          <div className="mt-6 w-[45vw]">
-            <h1 className=" text-2xl text-sky-500 font-bold flex gap-2 items-center">
+          <div className="mt-2 lg:mt-6 w-full lg:w-[45vw]">
+            <h1 className=" text-xl sm:text-2xl text-sky-500 font-bold flex gap-2 items-center">
               {" "}
               Our Promise
               <BiMeteor />
             </h1>
-            <p className="text-xl mt-4 ">
+            <p className="text-base sm:text-lg mt-4 ">
               We promise seamless mess management with zero hassle. We deliver
               effortless meal tracking, automated billing, and real-time
               updates. We eliminate chaos, reduce waste, and streamline

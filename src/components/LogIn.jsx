@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import MessNav from "./messNav";
 import Footer from "./footer";
-import login from "../assets/login.jpg";
 import { NavLink } from "react-router-dom";
 function Login() {
   const navigate = useNavigate();
@@ -23,14 +22,14 @@ function Login() {
     <>
       <MessNav />
       <div
-        className="h-[72vh] flex items-center justify-center bg-green-100"
+        className="min-h-[72vh] flex items-center justify-center bg-green-100 px-3 sm:px-4"
         style={{
           backgroundImage: "url('../assets/login.jpg')",
         }}
       >
         <form
           onSubmit={handleLogin}
-          className="bg-white p-10 rounded-xl shadow w-[90%] md:w-[35%]"
+          className="bg-white p-6 sm:p-10 rounded-xl shadow w-full sm:w-[90%] md:w-[55%] lg:w-[35%]"
         >
           <h1 className="text-2xl font-bold text-center mb-6">
             Mess Management System

@@ -1,16 +1,82 @@
-# React + Vite
+# Mess Manager Full Stack
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project now includes:
 
-Currently, two official plugins are available:
+- React frontend (Vite)
+- Java Spring Boot backend API
+- MySQL database connectivity via Spring Data JPA
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Project Structure
 
-## React Compiler
+- `src/` - React application
+- `src/api/membersApi.js` - frontend API client
+- `backend/` - Spring Boot API
+- `backend/src/main/java/com/mess/manager/member` - member domain logic
+- `backend/src/main/resources/application.properties` - DB and server configuration
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## New Features Added
 
-## Expanding the ESLint configuration
+- Backend-driven member list (removed hardcoded member data)
+- Add member flow connected to API and database
+- Attendance toggle for each member
+- Member search by name
+- Member status filters (all/present/absent/expiring soon)
+- CSV export for member list
+- Remove member action
+- Date selector for attendance marking
+- UI loading and error states
+- Functional settings page with backend persistence
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Backend API Endpoints
+
+- `GET /api/members?search=<name>` - list/search members
+- `POST /api/members` - create member
+- `PUT /api/members/{memberId}/attendance` - update attendance status
+- `DELETE /api/members/{memberId}` - remove member
+- `GET /api/settings` - fetch mess settings
+- `PUT /api/settings` - update mess settings
+
+## Prerequisites
+
+- Node.js 20+
+- Java 17+
+- Maven 3.9+
+- MySQL 8+
+
+## Database Setup
+
+1. Create database:
+
+```sql
+CREATE DATABASE mess_manager;
+```
+
+2. Update credentials in `backend/src/main/resources/application.properties` if needed.
+
+## Run Backend
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+Backend runs on `http://localhost:8080`.
+
+## Run Frontend
+
+From project root:
+
+```bash
+npm install
+npm run dev
+```
+
+Frontend runs on `http://localhost:5173`.
+
+## Optional Frontend API URL Override
+
+Create `.env` in project root:
+
+```env
+VITE_API_BASE_URL=http://localhost:8080/api
+```
