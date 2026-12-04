@@ -1,7 +1,8 @@
 import H1component from "../components/h1-component.jsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/useAuth";
 import { IoHomeOutline } from "react-icons/io5";
 import { MdOutlineContactSupport } from "react-icons/md";
 import { MdOutlineContactPhone } from "react-icons/md";
@@ -9,6 +10,9 @@ import { IoSettingsOutline } from "react-icons/io5";
 import { BiLogIn } from "react-icons/bi";
 
 function MessNav() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
   return (
     <nav className="bg-[#3b6fd8] flex justify-between min-h-16 w-full gap-2 sm:gap-4 text-sm sm:text-lg items-center text-white font-bold px-2 sm:px-3">
       <div className="navbarLeft flex items-center p-2 sm:p-3 gap-2 sm:gap-4">
@@ -53,10 +57,18 @@ function MessNav() {
           </div>
         </NavLink>
 
-        <NavLink to={"/login"}>
+        <NavLink
+          to={"/login"}
+          onClick={(event) => {
+            if (!user) return;
+            event.preventDefault();
+            logout();
+            navigate("/login");
+          }}
+        >
           <div className="hover:scale-105  cursor-pointer">
             <div className=" flex gap-2 items-center">
-              Log in
+              {user ? `Log out (${user.role})` : "Log in"}
               <BiLogIn />
             </div>
           </div>

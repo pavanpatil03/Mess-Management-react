@@ -55,6 +55,25 @@ public class MemberService {
     }
 
     @Transactional
+    public MemberResponse updateMember(Long memberId, CreateMemberRequest request) {
+        Member member = memberRepository.findById(memberId)
+                .orElseThrow(() -> new EntityNotFoundException("Member not found"));
+        String contactNo = request.contactNo().trim();
+        boolean contactExists = memberRepository.findAll().stream()
+                .anyMatch(existing -> !existing.getId().equals(memberId)
+                        && existing.getContactNo().equals(contactNo));
+        if (contactExists) {
+            throw new IllegalArgumentException("Contact number already exists");
+        }
+
+        member.setName(request.name().trim());
+        member.setContactNo(contactNo);
+        member.setJoiningDate(request.joiningDate());
+        member.setExpiryDate(request.expiryDate());
+        return toResponse(memberRepository.save(member));
+    }
+
+    @Transactional
     public void deleteMember(Long memberId) {
         if (!memberRepository.existsById(memberId)) {
             throw new EntityNotFoundException("Member not found");

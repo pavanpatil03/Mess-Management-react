@@ -1,16 +1,19 @@
 import signin from "../assets/signin.avif";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import MessNav from "./messNav";
 import Footer from "./footer";
+import { useAuth } from "../context/useAuth";
 
 export default function SignIn() {
+  const navigate = useNavigate();
+  const { register } = useAuth();
   const [name, setName] = useState("");
   const [userName, setUserName] = useState("");
   const [pass, setPass] = useState("");
   const [confirmPass, setConfirmPass] = useState("");
 
-  function handleOnSubmit(e) {
+  async function handleOnSubmit(e) {
     e.preventDefault();
     if (!name || !userName || !pass || !confirmPass) {
       alert("Please fill all fields");
@@ -20,7 +23,13 @@ export default function SignIn() {
       alert("Passwords do not match");
       return;
     }
-    alert("Sign in completed. You can now log in.");
+    try {
+      await register({ name, username: userName, password: pass });
+      alert("Sign in completed. You can now log in.");
+      navigate("/login");
+    } catch (registerError) {
+      alert(registerError.message || "Unable to sign in");
+    }
   }
 
   return (

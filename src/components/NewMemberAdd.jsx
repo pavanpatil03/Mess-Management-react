@@ -9,14 +9,15 @@ function NewMemberAdd({ onSubmitClick }) {
   const [inputContact, setInputContact] = useState("");
   const [inputDate, setInputDate] = useState("");
 
-  function submitInfo() {
+  async function submitInfo() {
     if (!inputName || !inputContact || !inputDate) {
       alert("Please fill all fields");
       return;
     }
 
     const submitHandler = onSubmitClick || memberContext.createMember;
-    submitHandler(inputName, inputContact, inputDate);
+    const created = await submitHandler(inputName, inputContact, inputDate);
+    if (created === false) return;
 
     setInputName("");
     setInputContact("");
@@ -50,6 +51,8 @@ function NewMemberAdd({ onSubmitClick }) {
               value={inputDate}
               onChange={(e) => setInputDate(e.target.value)}
             />
+
+            {memberContext.error && <p className="text-red-600 text-sm">{memberContext.error}</p>}
 
             <button
               type="button"

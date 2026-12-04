@@ -45,6 +45,14 @@ public class MemberController {
         return memberService.updateAttendance(memberId, request);
     }
 
+    @PutMapping("/{memberId}")
+    public MemberResponse updateMember(
+            @PathVariable Long memberId,
+            @Valid @RequestBody CreateMemberRequest request
+    ) {
+        return memberService.updateMember(memberId, request);
+    }
+
     @DeleteMapping("/{memberId}")
     public void deleteMember(@PathVariable Long memberId) {
         memberService.deleteMember(memberId);

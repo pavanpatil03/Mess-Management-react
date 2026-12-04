@@ -4,8 +4,10 @@ import { IoMdCall } from "react-icons/io";
 import { MdEmail } from "react-icons/md";
 import Footer from "./footer";
 import { RiContactsLine } from "react-icons/ri";
+import { useMessData } from "../context/useMessData.js";
 
 const Contact = () => {
+  const { settings } = useMessData();
   return (
     <>
       <MessNav />
@@ -18,7 +20,7 @@ const Contact = () => {
             <div className="flex flex-col gap-4 sm:gap-6">
               <div className="flex gap-4">
                 <IoMdCall className="text-3xl sm:text-5xl" />{" "}
-                <span className="text-xl sm:text-3xl break-all">+91-8624982448</span>
+                <span className="text-xl sm:text-3xl break-all">+91-{settings?.supportPhone || "8624982448"}</span>
               </div>
               <div className="flex gap-4">
                 <MdEmail className="text-3xl sm:text-5xl" />{" "}

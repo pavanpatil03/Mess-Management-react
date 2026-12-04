@@ -11,7 +11,7 @@ async function request(path, options = {}) {
     try {
       const body = await response.json();
       message = body.message || body.error || message;
-    } catch (_error) {
+    } catch {
       message = response.statusText || message;
     }
     throw new Error(message);
@@ -31,6 +31,13 @@ export function fetchMembers(search = "") {
 
 export function createMember(member) {
   return request("/members", { method: "POST", body: JSON.stringify(member) });
+}
+
+export function updateMember(memberId, member) {
+  return request(`/members/${memberId}`, {
+    method: "PUT",
+    body: JSON.stringify(member),
+  });
 }
 
 export function updateAttendance(memberId, payload) {

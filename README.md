@@ -1,82 +1,52 @@
-# Mess Manager Full Stack
+# Mess Manager
 
-This project now includes:
+Mess Manager is a React/Vite frontend with an optional Spring Boot backend. The frontend defaults to a complete browser-only demo mode, so it can be run without Java, MySQL, or an API server.
 
-- React frontend (Vite)
-- Java Spring Boot backend API
-- MySQL database connectivity via Spring Data JPA
+## Run the frontend demo
 
-## Project Structure
-
-- `src/` - React application
-- `src/api/membersApi.js` - frontend API client
-- `backend/` - Spring Boot API
-- `backend/src/main/java/com/mess/manager/member` - member domain logic
-- `backend/src/main/resources/application.properties` - DB and server configuration
-
-## New Features Added
-
-- Backend-driven member list (removed hardcoded member data)
-- Add member flow connected to API and database
-- Attendance toggle for each member
-- Member search by name
-- Member status filters (all/present/absent/expiring soon)
-- CSV export for member list
-- Remove member action
-- Date selector for attendance marking
-- UI loading and error states
-- Functional settings page with backend persistence
-
-## Backend API Endpoints
-
-- `GET /api/members?search=<name>` - list/search members
-- `POST /api/members` - create member
-- `PUT /api/members/{memberId}/attendance` - update attendance status
-- `DELETE /api/members/{memberId}` - remove member
-- `GET /api/settings` - fetch mess settings
-- `PUT /api/settings` - update mess settings
-
-## Prerequisites
-
-- Node.js 20+
-- Java 17+
-- Maven 3.9+
-- MySQL 8+
-
-## Database Setup
-
-1. Create database:
-
-```sql
-CREATE DATABASE mess_manager;
-```
-
-2. Update credentials in `backend/src/main/resources/application.properties` if needed.
-
-## Run Backend
-
-```bash
-cd backend
-mvn spring-boot:run
-```
-
-Backend runs on `http://localhost:8080`.
-
-## Run Frontend
-
-From project root:
+Requirements: Node.js 20+ and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Frontend runs on `http://localhost:5173`.
+Open the local URL printed by Vite (normally `http://localhost:5173`). No backend setup or database connection is required.
 
-## Optional Frontend API URL Override
+## Demo accounts
 
-Create `.env` in project root:
+Sign in at `/login` with any of these accounts:
 
-```env
-VITE_API_BASE_URL=http://localhost:8080/api
+| Role | Username | Password |
+| --- | --- | --- |
+| Admin | `admin` | `admin123` |
+| Staff | `staff` | `staff123` |
+| Member | `member` | `member123` |
+
+Admin and staff can add/edit members and update attendance. Only admins can delete members or save settings. The member demo is associated with its own member record and sees a read-only, scoped dashboard. Demo authentication is for presentation only; it is not production-secure.
+
+## Mock data and persistence
+
+- `src/mock-data/seed.js` defines demo accounts, members, attendance history, mess settings, activity, and notifications.
+- `src/services/mock/` contains browser-only operations for those records.
+- `src/services/dataService.js` selects the data adapter.
+- `src/utils/storage.js` initializes the seed once and saves changes in browser `localStorage`; refreshes do not replace saved changes.
+- On the Settings page, an admin can choose **Restore demo data** to reset the browser data to its original seed.
+
+## Optional backend
+
+The application starts in mock mode. To opt into the Spring Boot adapter, change `DATA_MODE` in `src/config/dataMode.js` to `"api"` and optionally set `VITE_API_BASE_URL` (defaults to `http://localhost:8080/api`). The backend provides member listing, creation, editing, attendance, deletion, and settings endpoints. Demo authentication remains browser-only in either mode.
+
+To run the optional backend, configure MySQL in `backend/src/main/resources/application.properties`, then run:
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+## Checks
+
+```bash
+npm run lint
+npm run build
 ```
